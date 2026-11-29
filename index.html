@@ -521,18 +521,18 @@
         </li>
       </ul>
     </div>
-    <form id="contactForm" class="reveal" onsubmit="return sendForm(event)">
+    <form id="contactForm" class="reveal" action="https://formspree.io/f/mzerqnje" method="POST" onsubmit="return sendForm(event)">
       <div class="row">
-        <div class="field"><label for="name">Name</label><input id="name" required placeholder="Your full name"></div>
-        <div class="field"><label for="org">Organization</label><input id="org" placeholder="Company"></div>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" required placeholder="Your full name"></div>
+        <div class="field"><label for="org">Organization</label><input id="org" name="organization" placeholder="Company"></div>
       </div>
       <div class="row">
-        <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@company.com"></div>
-        <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" placeholder="Optional"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="Optional"></div>
       </div>
       <div class="field">
         <label for="topic">I'm reaching out about</label>
-        <select id="topic">
+        <select id="topic" name="topic">
           <option>Accident and Health or travel programs</option>
           <option>Board or advisory role</option>
           <option>Embedded or digital distribution</option>
@@ -542,10 +542,10 @@
           <option>Speaking or panel invitation</option>
         </select>
       </div>
-      <div class="field"><label for="msg">Message</label><textarea id="msg" required placeholder="Tell me a little about what you're working on"></textarea></div>
-      <button class="btn" type="submit">Send Message</button>
-      <p class="form-note">Submitting opens your email app with your message ready to send.</p>
-      <div class="thanks" id="thanks">Thank you. Your email app should now be open with your message ready. I look forward to connecting.</div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" name="message" required placeholder="Tell me a little about what you're working on"></textarea></div>
+      <input type="hidden" name="_subject" value="Website inquiry from insurrogacy.com"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none"><button class="btn" type="submit">Send Message</button>
+      <p class="form-note">Your message is sent securely through our form service. Please do not include health, financial or other sensitive personal details.</p>
+      <div class="thanks" id="thanks">Thank you. Your message has been sent and I look forward to connecting.</div> <div class="thanks" id="oops" style="background:#f6e3dc;color:#7a3a28">Sorry, something went wrong. Please email joycesegall@gmail.com directly.</div>
     </form>
   </div>
 </section>
@@ -575,19 +575,30 @@
     a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
   });
 
-  // Contact form: works offline by composing an email
+  // Contact form: sends through Formspree
   function sendForm(e){
     e.preventDefault();
-    var v = function(id){ return document.getElementById(id).value.trim(); };
-    var subject = 'Website inquiry: ' + v('topic');
-    var body = 'Name: ' + v('name') +
-      '\nOrganization: ' + v('org') +
-      '\nEmail: ' + v('email') +
-      '\nPhone: ' + v('phone') +
-      '\nTopic: ' + v('topic') +
-      '\n\n' + v('msg');
-    window.location.href = 'mailto:joycesegall@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    document.getElementById('thanks').style.display = 'block';
+    var form = document.getElementById('contactForm');
+    var btn = form.querySelector('button[type=submit]');
+    var ok = document.getElementById('thanks');
+    var bad = document.getElementById('oops');
+    ok.style.display = 'none';
+    bad.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Sending';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: {'Accept': 'application/json'}
+    }).then(function(r){
+      if(r.ok){ form.reset(); ok.style.display = 'block'; }
+      else { bad.style.display = 'block'; }
+    }).catch(function(){
+      bad.style.display = 'block';
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = 'Send Message';
+    });
     return false;
   }
 </script>
