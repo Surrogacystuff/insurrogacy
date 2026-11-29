@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyce Segall | Insurance Innovation and Strategy</title>
+<meta name="description" content="Joyce Segall, insurance innovator, product strategist and board advisor. Founder of Insurrogacy.">
+<style>
+  :root{
+    --ink:#14213d;
+    --ink-soft:#2b3a5c;
+    --cream:#faf6ef;
+    --paper:#ffffff;
+    --sand:#efe6d8;
+    --coral:#d9714e;
+    --coral-deep:#b8573a;
+    --sage:#7c9a85;
+    --gold:#c9a24a;
+    --muted:#5f6b80;
+    --line:#e3d9c8;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .mono{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-family:var(--serif);font-size:18px;letter-spacing:1px}
+  .brand-name{font-family:var(--serif);font-size:20px;line-height:1.1}
+  .brand-name small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+  nav ul{display:flex;gap:30px;list-style:none}
+  nav a{text-decoration:none;font-size:14px;letter-spacing:.5px;color:var(--ink-soft)}
+  nav a:hover{color:var(--coral)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:40px;background:var(--ink);color:var(--cream);text-decoration:none;font-size:14px;letter-spacing:.6px;border:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:var(--coral-deep)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+  .menu-btn{display:none;background:none;border:none;font-size:26px;cursor:pointer;color:var(--ink)}
+
+  /* HERO */
+  .hero{padding:80px 0 70px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--coral-deep);font-weight:600;margin-bottom:18px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.2vw,64px);line-height:1.08;margin-bottom:24px}
+  h1 em{font-style:italic;color:var(--coral-deep)}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:560px;margin-bottom:34px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:38px}
+  .tag{font-size:12.5px;padding:7px 14px;border-radius:30px;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft)}
+  .hero-art svg{width:100%;height:auto;display:block}
+
+  /* STATS */
+  .stats{background:var(--ink);color:var(--cream);padding:54px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;color:var(--gold);line-height:1}
+  .stat span{display:block;margin-top:10px;font-size:14px;color:#c9cfdc;line-height:1.5}
+
+  /* SECTIONS */
+  section{padding:100px 0}
+  .sec-head{max-width:720px;margin-bottom:56px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.6vw,46px);line-height:1.15;margin-bottom:18px}
+  .sec-head p{color:var(--ink-soft);font-size:18px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+  .portrait{background:var(--sand);border-radius:24px;padding:34px;position:relative}
+  .portrait svg{width:100%;height:auto;display:block}
+  .portrait figcaption{margin-top:18px;font-size:13px;color:var(--muted);text-align:center;letter-spacing:.4px}
+  .about-copy p{margin-bottom:20px;color:var(--ink-soft)}
+  .about-copy p.big{font-family:var(--serif);font-size:24px;line-height:1.45;color:var(--ink)}
+  .quote{border-left:3px solid var(--coral);padding:6px 0 6px 22px;margin:30px 0;font-family:var(--serif);font-style:italic;font-size:21px;color:var(--ink)}
+
+  /* EXPERTISE */
+  .expertise{background:var(--paper)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:34px 30px;transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,33,61,.08)}
+  .card svg{width:62px;height:62px;margin-bottom:22px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:23px;margin-bottom:12px;line-height:1.25}
+  .card p{font-size:15.5px;color:var(--ink-soft)}
+
+  /* FEATURE */
+  .feature{background:linear-gradient(135deg,#f5e3d6 0%,#efe6d8 55%,#e3ebe4 100%)}
+  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .feature-art svg{width:100%;height:auto;display:block}
+  .feature ul{list-style:none;margin:26px 0 34px}
+  .feature li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid rgba(20,33,61,.1);color:var(--ink-soft)}
+  .feature li:before{content:"";position:absolute;left:0;top:19px;width:16px;height:16px;border-radius:50%;background:var(--coral);box-shadow:inset 0 0 0 4px #f5e3d6}
+
+  /* TIMELINE */
+  .timeline{position:relative;max-width:900px;margin:0 auto}
+  .timeline:before{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .t-item{display:grid;grid-template-columns:150px 1fr;gap:44px;padding:0 0 40px;position:relative}
+  .t-item:after{content:"";position:absolute;left:143px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--coral)}
+  .t-item.now:after{background:var(--coral)}
+  .t-year{font-size:13px;letter-spacing:1.5px;color:var(--muted);padding-top:4px;text-align:right;padding-right:8px}
+  .t-body{padding-left:10px}
+  .t-body h4{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.3}
+  .t-body .org{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--coral-deep);font-weight:600;margin:4px 0 10px}
+  .t-body p{font-size:15.5px;color:var(--ink-soft)}
+
+  /* APPROACH */
+  .approach{background:var(--ink);color:var(--cream)}
+  .approach h2{color:var(--cream)}
+  .approach .sec-head p{color:#c9cfdc}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+  .step{padding:0 26px 0 0}
+  .step .num{font-family:var(--serif);font-size:15px;color:var(--gold);letter-spacing:2px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+  .step .num:after{content:"";flex:1;height:1px;background:rgba(201,162,74,.4)}
+  .step svg{width:52px;height:52px;margin-bottom:16px}
+  .step h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-bottom:10px}
+  .step p{font-size:15px;color:#c9cfdc}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+  .info-list{list-style:none;margin-top:30px}
+  .info-list li{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+  .info-list svg{width:24px;height:24px;flex-shrink:0;margin-top:3px}
+  .info-list small{display:block;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .info-list a{text-decoration:none}
+  .info-list a:hover{color:var(--coral-deep)}
+  form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:40px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  label{display:block;font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:7px;font-weight:600}
+  .field{margin-bottom:20px}
+  input,select,textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral);background:#fff}
+  textarea{min-height:140px;resize:vertical}
+  .form-note{font-size:13px;color:var(--muted);margin-top:14px}
+  .thanks{display:none;margin-top:18px;padding:16px 18px;border-radius:12px;background:#e7efe9;color:#2f5040;font-size:15px}
+
+  footer{background:#0e1830;color:#9aa4b8;padding:44px 0;font-size:14px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  footer a{text-decoration:none;color:#c9cfdc}
+  footer a:hover{color:var(--gold)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.feature-grid,.contact-grid{grid-template-columns:1fr;gap:46px}
+    .cards{grid-template-columns:1fr 1fr}
+    .stats-grid,.steps{grid-template-columns:1fr 1fr;gap:40px}
+    nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:var(--cream);flex-direction:column;padding:20px 28px;gap:18px;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    .menu-btn{display:block}
+    .nav .btn{display:none}
+  }
+  @media (max-width:620px){
+    .cards,.stats-grid,.steps,.row{grid-template-columns:1fr}
+    section{padding:72px 0}
+    .timeline:before{left:6px}
+    .t-item{grid-template-columns:1fr;gap:4px;padding-left:34px}
+    .t-item:after{left:-1px}
+    .t-year{text-align:left}
+    form{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <div class="mono">JS</div>
+      <div class="brand-name">Joyce Segall<small>Insurance Innovation</small></div>
+    </a>
+    <nav>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+      <ul id="menu">
+        <li><a href="#insurrogacy">Insurrogacy</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contact">Start a Conversation</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Insurance Innovator &middot; Strategist &middot; Board Advisor</div>
+      <h1>Designing protection for the moments that <em>matter most.</em></h1>
+      <p class="lede">Today I am focused on fertility and surrogacy protection through Insurrogacy. It builds on three decades of turning new ideas into filed, priced and distributed insurance products across accident and health, travel and embedded digital protection.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#insurrogacy">Explore Insurrogacy</a>
+        <a class="btn ghost" href="#contact">Get in Touch</a>
+      </div>
+      <div class="tags">
+        <span class="tag">Accident &amp; Health</span>
+        <span class="tag">Carrier &amp; Reinsurance Partnerships</span>
+        <span class="tag">Embedded Insurance</span>
+        <span class="tag">Fertility &amp; Surrogacy</span>
+        <span class="tag">Product Design</span>
+        <span class="tag">Travel Insurance</span>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <!-- Hero illustration: shield with orbiting life moments -->
+      <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3d7c6"/><stop offset="1" stop-color="#e3ebe4"/>
+          </linearGradient>
+          <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1f3160"/><stop offset="1" stop-color="#14213d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="260" cy="260" r="236" fill="url(#hg1)"/>
+        <circle cx="260" cy="260" r="200" fill="none" stroke="#14213d" stroke-opacity=".15" stroke-dasharray="3 9"/>
+        <circle cx="260" cy="260" r="160" fill="none" stroke="#d9714e" stroke-opacity=".35" stroke-width="1.5"/>
+        <!-- shield -->
+        <path d="M260 138 L344 170 V250 C344 312 306 352 260 374 C214 352 176 312 176 250 V170 Z" fill="url(#hg2)"/>
+        <path d="M260 160 L326 185 V250 C326 300 297 333 260 352 C223 333 194 300 194 250 V185 Z" fill="none" stroke="#c9a24a" stroke-width="1.5" stroke-opacity=".7"/>
+        <!-- heart / sprout inside shield -->
+        <path d="M260 308 C230 286 216 268 216 250 C216 236 227 226 240 226 C249 226 256 231 260 238 C264 231 271 226 280 226 C293 226 304 236 304 250 C304 268 290 286 260 308 Z" fill="#d9714e"/>
+        <path d="M260 238 C260 222 266 208 280 200" stroke="#7c9a85" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M280 200 C292 196 300 200 302 206 C292 212 284 210 280 200 Z" fill="#7c9a85"/>
+        <!-- orbiting icons -->
+        <!-- plane -->
+        <g transform="translate(92 148)">
+          <circle r="34" fill="#fff"/>
+          <path d="M-16 4 L16 -8 L6 2 L10 14 L4 16 L-2 6 L-12 10 L-14 8 L-6 2 L-16 4Z" fill="#14213d"/>
+        </g>
+        <!-- globe -->
+        <g transform="translate(430 170)">
+          <circle r="34" fill="#fff"/>
+          <circle r="18" fill="none" stroke="#14213d" stroke-width="2.5"/>
+          <ellipse rx="8" ry="18" fill="none" stroke="#14213d" stroke-width="2"/>
+          <line x1="-18" y1="0" x2="18" y2="0" stroke="#14213d" stroke-width="2"/>
+        </g>
+        <!-- chart -->
+        <g transform="translate(446 352)">
+          <circle r="34" fill="#fff"/>
+          <rect x="-15" y="2" width="7" height="12" fill="#c9a24a"/>
+          <rect x="-4" y="-6" width="7" height="20" fill="#d9714e"/>
+          <rect x="7" y="-14" width="7" height="28" fill="#14213d"/>
+        </g>
+        <!-- family / cradle -->
+        <g transform="translate(260 470)">
+          <circle r="34" fill="#fff"/>
+          <circle cx="-8" cy="-8" r="6" fill="#14213d"/>
+          <circle cx="9" cy="-6" r="5" fill="#d9714e"/>
+          <path d="M-18 14 C-18 2 2 2 2 14 Z" fill="#14213d"/>
+          <path d="M0 14 C0 5 18 5 18 14 Z" fill="#d9714e"/>
+        </g>
+        <!-- phone / embedded -->
+        <g transform="translate(74 350)">
+          <circle r="34" fill="#fff"/>
+          <rect x="-10" y="-17" width="20" height="34" rx="4" fill="none" stroke="#14213d" stroke-width="2.5"/>
+          <path d="M-4 -2 L0 2 L6 -6" stroke="#7c9a85" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- small dots -->
+        <circle cx="168" cy="72" r="5" fill="#d9714e"/>
+        <circle cx="380" cy="80" r="4" fill="#7c9a85"/>
+        <circle cx="490" cy="270" r="4" fill="#c9a24a"/>
+        <circle cx="30" cy="250" r="5" fill="#7c9a85"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- INSURROGACY FEATURE -->
+<section class="feature" id="insurrogacy">
+  <div class="wrap feature-grid">
+    <div class="feature-art reveal">
+      <svg viewBox="0 0 520 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="20" y="20" width="480" height="420" rx="30" fill="#fff" fill-opacity=".6"/>
+        <!-- big nurturing hands / leaf form -->
+        <path d="M120 330 C90 250 140 170 220 160 C210 230 230 290 260 330 Z" fill="#7c9a85"/>
+        <path d="M400 330 C430 250 380 170 300 160 C310 230 290 290 260 330 Z" fill="#d9714e"/>
+        <path d="M260 330 C230 290 210 230 220 160" fill="none" stroke="#faf6ef" stroke-width="3"/>
+        <path d="M260 330 C290 290 310 230 300 160" fill="none" stroke="#faf6ef" stroke-width="3"/>
+        <!-- heart center -->
+        <path d="M260 250 C238 234 226 222 226 208 C226 196 235 188 246 188 C252 188 257 192 260 197 C263 192 268 188 274 188 C285 188 294 196 294 208 C294 222 282 234 260 250Z" fill="#14213d"/>
+        <circle cx="260" cy="120" r="22" fill="#c9a24a"/>
+        <!-- base -->
+        <rect x="110" y="330" width="300" height="10" rx="5" fill="#14213d"/>
+        <!-- dots -->
+        <circle cx="90" cy="90" r="8" fill="#d9714e" fill-opacity=".6"/>
+        <circle cx="430" cy="100" r="6" fill="#7c9a85"/>
+        <circle cx="450" cy="380" r="9" fill="#c9a24a" fill-opacity=".7"/>
+        <circle cx="70" cy="390" r="6" fill="#14213d" fill-opacity=".5"/>
+        <text x="260" y="390" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#14213d">Insurrogacy</text>
+        <text x="260" y="414" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" letter-spacing="3" fill="#5f6b80">FOUNDED 2024 &middot; NEW YORK</text>
+      </svg>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Current Venture</div>
+      <h2>Insurrogacy</h2>
+      <p style="color:var(--ink-soft);font-size:18px">As President and Founder, I built a startup that provides niche insurance product design and end to end product development consulting for the surrogacy and fertility space. Families on this path face real financial risk, and the market has been slow to respond. Insurrogacy exists to close that gap. Our first product launched in 1Q25, with continued new releases through 3Q26. Stay tuned for a new surrogate insurance product in 2027.</p>
+      <ul>
+        <li>Administrative modeling that matches empathetic, experienced support for both domestic and international clients</li>
+        <li>Carrier and distribution partner identification and alignment</li>
+        <li>Filing, compliance and distribution strategy</li>
+        <li>Product concept and coverage design for surrogacy and fertility journeys</li>
+        <li>Underwriting design and support</li>
+      </ul>
+      <a class="btn" href="#contact">Talk About a Project</a>
+    </div>
+  </div>
+</section>
+
+<!-- INSURROGACY MILESTONES -->
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><b>1Q25</b><span>First Insurrogacy product launched</span></div>
+    <div class="stat reveal"><b>3Q26</b><span>Continued new product releases through the third quarter of 2026</span></div>
+    <div class="stat reveal"><b>2027</b><span>A new surrogate insurance product on the way</span></div>
+    <div class="stat reveal"><b>Global</b><span>Support built for both domestic and international clients</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <figure class="portrait reveal">
+      <!-- Abstract portrait / workspace illustration -->
+      <svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="400" height="440" rx="18" fill="#faf6ef"/>
+        <!-- skyline NYC -->
+        <g fill="#14213d" fill-opacity=".9">
+          <rect x="20" y="250" width="34" height="130"/>
+          <rect x="58" y="210" width="28" height="170"/>
+          <rect x="90" y="270" width="40" height="110"/>
+          <path d="M140 380 V170 L152 140 L164 170 V380Z"/>
+          <rect x="148" y="120" width="8" height="22"/>
+          <rect x="172" y="230" width="36" height="150"/>
+          <rect x="214" y="190" width="30" height="190"/>
+          <rect x="250" y="260" width="44" height="120"/>
+          <path d="M300 380 V200 L318 180 L336 200 V380Z"/>
+          <rect x="342" y="240" width="38" height="140"/>
+        </g>
+        <g fill="#c9a24a" fill-opacity=".8">
+          <rect x="28" y="270" width="5" height="7"/><rect x="40" y="290" width="5" height="7"/>
+          <rect x="64" y="230" width="5" height="7"/><rect x="74" y="260" width="5" height="7"/>
+          <rect x="180" y="250" width="5" height="7"/><rect x="194" y="290" width="5" height="7"/>
+          <rect x="222" y="210" width="5" height="7"/><rect x="230" y="250" width="5" height="7"/>
+          <rect x="310" y="220" width="5" height="7"/><rect x="322" y="260" width="5" height="7"/>
+          <rect x="352" y="260" width="5" height="7"/><rect x="364" y="300" width="5" height="7"/>
+        </g>
+        <rect x="0" y="380" width="400" height="60" fill="#7c9a85" fill-opacity=".35"/>
+        <!-- sun -->
+        <circle cx="300" cy="96" r="44" fill="#d9714e" fill-opacity=".85"/>
+        <!-- arc of connections -->
+        <path d="M30 140 C120 40 280 40 370 140" fill="none" stroke="#14213d" stroke-opacity=".25" stroke-dasharray="4 6"/>
+        <circle cx="30" cy="140" r="6" fill="#14213d"/>
+        <circle cx="200" cy="65" r="6" fill="#c9a24a"/>
+        <circle cx="370" cy="140" r="6" fill="#14213d"/>
+      </svg>
+      <figcaption>Based in the New York City Metropolitan Area</figcaption>
+    </figure>
+    <div class="about-copy reveal">
+      <div class="eyebrow">About Joyce</div>
+      <h2>Where product, underwriting and technology meet.</h2>
+      <p class="big">I build insurance that people actually need, then make sure it can be filed, priced, sold and serviced.</p>
+      <p>My career has moved between the largest carriers in the market and the fastest moving startups. At AIG I led product innovation for Accident and Health across the US and Canada and later product development for Global Health. At Starr I served as Head of Accident and Health for the US and Canada and as Chief Underwriting Officer, rebuilding the leisure travel program and bringing data and predictive analytics into experience rating.</p>
+      <p>Most recently, as Global Head of Insurance Innovation and Strategy at Pattern Insurance, I worked alongside data science, product and sales teams to embed insurance and non insurance protections directly into consumer journeys for retail, agency and B2B partners.</p>
+      <p>Today I lead Insurrogacy, which I founded to bring product design and end to end development to the surrogacy and fertility space, and I advise boards and leadership teams on where insurance is going next.</p>
+      <div class="quote">"Light bulb to dollar sign." My approach to innovation, from the first idea to a product earning premium.</div>
+      <p style="font-size:14px;color:var(--muted)">Boston University alumna</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Expertise</div>
+      <h2>Areas of focus</h2>
+      <p>A practice shaped by decades inside carriers, MGAs and insurtech platforms, with a consistent thread: taking a product from concept to compliant, profitable reality.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3d7c6"/><path d="M32 14 C24 14 19 20 19 27 C19 33 23 36 25 40 H39 C41 36 45 33 45 27 C45 20 40 14 32 14Z" fill="#14213d"/><rect x="26" y="42" width="12" height="4" rx="1" fill="#14213d"/><rect x="28" y="48" width="8" height="3" rx="1" fill="#d9714e"/><path d="M32 22 V32 M28 28 L32 32 L36 28" stroke="#c9a24a" stroke-width="2" fill="none"/></svg>
+        <h3>Insurance Product Design and Development</h3>
+        <p>Ideation through release: product architecture, rating approach, policy language, carrier and reinsurer alignment, and launch planning.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e3ebe4"/><path d="M32 12 L48 18 V32 C48 42 41 49 32 53 C23 49 16 42 16 32 V18Z" fill="#14213d"/><path d="M29 24 H35 V30 H41 V36 H35 V42 H29 V36 H23 V30 H29Z" fill="#d9714e"/></svg>
+        <h3>Accident and Health</h3>
+        <p>Group and individual A&amp;H, supplemental health, occupational accident and integrated benefits, including restructuring A&amp;H sales and production models.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3d7c6"/><circle cx="32" cy="32" r="16" fill="none" stroke="#14213d" stroke-width="2.5"/><ellipse cx="32" cy="32" rx="7" ry="16" fill="none" stroke="#14213d" stroke-width="2"/><line x1="16" y1="32" x2="48" y2="32" stroke="#14213d" stroke-width="2"/><path d="M40 14 L52 10 L46 20Z" fill="#d9714e"/></svg>
+        <h3>Travel and Study Abroad</h3>
+        <p>Leisure travel programs rebuilt for compliance and growth, plus student and study abroad products developed with teams in China and Singapore.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e3ebe4"/><rect x="22" y="12" width="20" height="40" rx="4" fill="#14213d"/><rect x="25" y="17" width="14" height="26" rx="1" fill="#faf6ef"/><path d="M28 30 L31 33 L37 26" stroke="#7c9a85" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="32" cy="47" r="2" fill="#c9a24a"/><circle cx="50" cy="20" r="4" fill="#d9714e"/><circle cx="14" cy="44" r="3" fill="#c9a24a"/></svg>
+        <h3>Embedded and Digital Distribution</h3>
+        <p>Protection placed inside the customer journey at the point of sale, built with data science and product teams for retail and B2B partners.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3d7c6"/><circle cx="25" cy="24" r="6" fill="#14213d"/><circle cx="40" cy="26" r="5" fill="#d9714e"/><path d="M14 46 C14 34 36 34 36 46Z" fill="#14213d"/><path d="M30 46 C30 37 50 37 50 46Z" fill="#d9714e"/><path d="M32 16 C30 12 26 13 26 16 C26 19 32 22 32 22 C32 22 38 19 38 16 C38 13 34 12 32 16Z" fill="#c9a24a"/></svg>
+        <h3>Fertility and Surrogacy Protection</h3>
+        <p>Niche product design for intended parents, surrogates and agencies, bringing structure and coverage to a fast growing and underserved space.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e3ebe4"/><circle cx="20" cy="24" r="7" fill="#14213d"/><circle cx="44" cy="24" r="7" fill="#d9714e"/><circle cx="32" cy="44" r="7" fill="#c9a24a"/><line x1="20" y1="24" x2="44" y2="24" stroke="#14213d" stroke-width="2"/><line x1="20" y1="24" x2="32" y2="44" stroke="#14213d" stroke-width="2"/><line x1="44" y1="24" x2="32" y2="44" stroke="#14213d" stroke-width="2"/></svg>
+        <h3>Carrier, Reinsurance and Regulatory Strategy</h3>
+        <p>Carrier relationships, reinsurance structuring, multistate filings and regulatory product governance, including ACA analysis and compliant product updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+      <div class="eyebrow">Career</div>
+      <h2>Three decades of building</h2>
+      <p>Leadership roles across global carriers, specialty underwriters and technology platforms.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item now reveal">
+        <div class="t-year">2024 to Present</div>
+        <div class="t-body"><h4>President and Founder</h4><div class="org">Insurrogacy</div><p>Niche product design and end to end development consulting in the surrogacy and fertility space. First product launched in 1Q25, with new releases through 3Q26 and a surrogate product planned for 2027.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2022 to 2024</div>
+        <div class="t-body"><h4>Global Head, Insurance Innovation and Strategy</h4><div class="org">Pattern Insurance</div><p>Led insurance product design from ideation to release with carrier and reinsurance partners, delivering embedded protections through consumer journeys for retail, agency and B2B partners.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2020 to 2022</div>
+        <div class="t-body"><h4>President</h4><div class="org">AccuRisk Ancillary Solutions</div><p>Strategic initiatives and carrier relationships for ancillary benefit solutions.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2016 to 2018</div>
+        <div class="t-body"><h4>SVP, Head of Accident and Health, US and Canada</h4><div class="org">Starr Indemnity &amp; Liability</div><p>Also served as Chief Underwriting Officer. Brought predictive analytics into experience rating, grew leisure travel premium from zero to more than $13 million in 18 months, restructured the A&amp;H sales model and launched a new A&amp;H operation in Canada.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2011 to 2015</div>
+        <div class="t-body"><h4>VP, Product Innovation, A&amp;H and Global Health</h4><div class="org">AIG</div><p>Led A&amp;H product development for the US and Canada, regulatory filings across 51 jurisdictions, ACA strategy, and a technology based private health exchange for worksite and individual products.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2009 to 2011</div>
+        <div class="t-body"><h4>Chief Executive Officer</h4><div class="org">ExcelVision and 1800AnyLens</div><p>Led a vision insurance company alongside an online contact lens retailer.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">2004 to 2009</div>
+        <div class="t-body"><h4>Product, Underwriting and Business Development</h4><div class="org">AIU Holdings &middot; United Health Plans of America &middot; Meridian Management Group</div><p>Market analysis, strategic business initiatives, underwriting and product development for groups, associations and financial institutions.</p></div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-year">1995 to 2000</div>
+        <div class="t-body"><h4>Managing Vice President, Integrated Benefits</h4><div class="org">Reliance National Insurance Company</div><p>Designed an integrated medical, workers' compensation and disability product filed in 49 states, and doubled premium in the Alternative Workers' Compensation department.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--gold)">Approach</div>
+      <h2>From light bulb to dollar sign</h2>
+      <p>A repeatable path that turns an idea into a product in market.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">01</div>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="22" r="12" fill="none" stroke="#c9a24a" stroke-width="2.5"/><rect x="20" y="36" width="12" height="4" fill="#c9a24a"/><rect x="22" y="42" width="8" height="3" fill="#c9a24a"/></svg>
+        <h3>Ideate</h3>
+        <p>Start with the customer and the gap in the market. Brainstorm widely, then focus.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">02</div>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><rect x="10" y="10" width="32" height="32" rx="4" fill="none" stroke="#c9a24a" stroke-width="2.5"/><path d="M16 34 L22 26 L28 30 L36 18" stroke="#d9714e" stroke-width="2.5" fill="none"/></svg>
+        <h3>Design</h3>
+        <p>Shape coverage, pricing and data strategy with actuarial, underwriting and product teams.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">03</div>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 8 L40 13 V26 C40 35 34 41 26 44 C18 41 12 35 12 26 V13Z" fill="none" stroke="#c9a24a" stroke-width="2.5"/><path d="M20 26 L24 30 L32 21" stroke="#7c9a85" stroke-width="2.5" fill="none"/></svg>
+        <h3>Partner and File</h3>
+        <p>Align carriers and reinsurers, then secure compliant filings across every jurisdiction needed.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">04</div>
+        <svg viewBox="0 0 52 52" aria-hidden="true"><path d="M12 40 L40 12 M28 12 H40 V24" stroke="#c9a24a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="14" cy="38" r="4" fill="#d9714e"/></svg>
+        <h3>Launch and Grow</h3>
+        <p>Bring it to market through the right channels, measure what works and scale it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's talk about what you're building.</h2>
+      <p style="color:var(--ink-soft);font-size:18px">Whether you are a carrier exploring a new line, an insurtech looking to embed protection, a board seeking an experienced advisor, or a fertility or surrogacy organization in need of coverage, I would be glad to hear from you.</p>
+      <ul class="info-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d9714e" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7 L12 13 L21 7"/></svg>
+          <div><small>Email</small><a href="mailto:joycesegall@gmail.com">joycesegall@gmail.com</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d9714e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10 V16 M8 7 V7.5 M12 16 V10 M12 12.5 C12 10.5 16 10 16 12.5 V16"/></svg>
+          <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/joyce-segall-838b2b13/" target="_blank" rel="noopener">linkedin.com/in/joyce-segall-838b2b13</a></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d9714e" stroke-width="2"><path d="M12 21 C12 21 5 14 5 9 A7 7 0 0 1 19 9 C19 14 12 21 12 21Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <div><small>Location</small>New York City Metropolitan Area</div>
+        </li>
+      </ul>
+    </div>
+    <form id="contactForm" class="reveal" onsubmit="return sendForm(event)">
+      <div class="row">
+        <div class="field"><label for="name">Name</label><input id="name" required placeholder="Your full name"></div>
+        <div class="field"><label for="org">Organization</label><input id="org" placeholder="Company"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label for="phone">Phone</label><input id="phone" type="tel" placeholder="Optional"></div>
+      </div>
+      <div class="field">
+        <label for="topic">I'm reaching out about</label>
+        <select id="topic">
+          <option>Accident and Health or travel programs</option>
+          <option>Board or advisory role</option>
+          <option>Embedded or digital distribution</option>
+          <option selected>Fertility and surrogacy coverage (Insurrogacy)</option>
+          <option>Insurance product design and development</option>
+          <option>Something else</option>
+          <option>Speaking or panel invitation</option>
+        </select>
+      </div>
+      <div class="field"><label for="msg">Message</label><textarea id="msg" required placeholder="Tell me a little about what you're working on"></textarea></div>
+      <button class="btn" type="submit">Send Message</button>
+      <p class="form-note">Submitting opens your email app with your message ready to send.</p>
+      <div class="thanks" id="thanks">Thank you. Your email app should now be open with your message ready. I look forward to connecting.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>&copy; <span id="yr"></span> Joyce Segall &middot; Insurance Innovation and Strategy</div>
+    <div><a href="#insurrogacy">Insurrogacy</a> &nbsp;&middot;&nbsp; <a href="#about">About</a> &nbsp;&middot;&nbsp; <a href="#expertise">Expertise</a> &nbsp;&middot;&nbsp; <a href="#contact">Contact</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+
+  // Close mobile menu after tap
+  document.querySelectorAll('#menu a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
+  });
+
+  // Contact form: works offline by composing an email
+  function sendForm(e){
+    e.preventDefault();
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var subject = 'Website inquiry: ' + v('topic');
+    var body = 'Name: ' + v('name') +
+      '\nOrganization: ' + v('org') +
+      '\nEmail: ' + v('email') +
+      '\nPhone: ' + v('phone') +
+      '\nTopic: ' + v('topic') +
+      '\n\n' + v('msg');
+    window.location.href = 'mailto:joycesegall@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    document.getElementById('thanks').style.display = 'block';
+    return false;
+  }
+</script>
+</body>
+</html>
